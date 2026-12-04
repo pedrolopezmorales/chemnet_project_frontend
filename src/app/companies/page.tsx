@@ -294,6 +294,54 @@ function CompaniesPageContent() {
             )}
           </div>
         )}
+        {searchResults?.success && searchResults.classification && (
+          <section className="bg-white border border-gray-200 rounded-lg p-6 mb-6">
+            <h2 className="text-lg font-semibold text-gray-900">
+              Classification: {searchResults.classification.category}
+            </h2>
+            <details open className="mt-4">
+            <summary className="cursor-pointer text-base font-semibold text-gray-900">Reported chemical relationships</summary>
+            {searchResults.classification.chemical_relationships.length > 0 ? (
+              <>
+                <p className="text-sm text-gray-600 mt-1">
+                  Downstream uses may describe customers rather than this funding source.
+                </p>
+                <div className="overflow-x-auto mt-3">
+                  <table className="w-full text-left text-sm text-gray-700">
+                    <thead className="border-b border-gray-200 text-gray-900">
+                      <tr><th className="py-2 pr-4">Relationship</th><th className="py-2 pr-4">Source</th><th className="py-2">Relation rows</th></tr>
+                    </thead>
+                    <tbody>
+                      {searchResults.classification.chemical_relationships.map((relationship, index) => (
+                        <tr key={`${relationship.company_id}-${relationship.relation_type}-${relationship.data_source}-${index}`} className="border-b border-gray-100">
+                          <td className="py-2 pr-4">{relationship.label}</td>
+                          <td className="py-2 pr-4">{relationship.data_source}</td>
+                          <td className="py-2">{relationship.record_count.toLocaleString()}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            ) : (
+              <p className="text-sm text-gray-600 mt-2">No reported chemical relationships available.</p>
+            )}
+            </details>
+            {searchResults.relationship_key && searchResults.relationship_key.length > 0 && (
+              <details className="mt-4 border-t border-gray-200 pt-3">
+                <summary className="cursor-pointer text-sm font-semibold text-blue-900">Relationship key</summary>
+                <dl className="mt-3 space-y-3 text-sm text-gray-700">
+                  {searchResults.relationship_key.map((role) => (
+                    <div key={role.relation_type}>
+                      <dt className="font-semibold text-gray-900">{role.label}</dt>
+                      <dd className="mt-1">{role.description}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </details>
+            )}
+          </section>
+        )}
         {/* Info Section */}
         <div className="bg-green-50 border border-green-200 rounded-lg p-6">
           <h3 className="font-medium text-green-800 mb-3">How Funding Source Search Works:</h3>

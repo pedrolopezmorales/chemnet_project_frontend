@@ -222,7 +222,7 @@ export default function ResearchersPage() {
             <div className="flex items-center gap-2 mb-4">
               <Users className="text-orange-600" size={24} />
               <h3 className="text-lg font-medium text-gray-900">
-                Multiple researchers found with the name "{researcher}"
+                Multiple researchers found with the name &quot;{researcher}&quot;
               </h3>
             </div>
             

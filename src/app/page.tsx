@@ -119,7 +119,7 @@ export default function Home() {
           <div className="max-w-3xl">
             <h2 className="text-4xl font-bold text-gray-900 mb-6">Get In Touch</h2>
             <p className="text-lg text-gray-700 mb-8">
-              Have questions about ChemNet Explorer? We'd love to hear from you. Send us a message and we'll 
+              Have questions about ChemNet Explorer? We&apos;d love to hear from you. Send us a message and we&apos;ll
               respond as soon as possible. <span className="font-bold text-black">(This is a placeholder contact form. Filling it out will not send an email to anyone.)</span>
             </p>
             <div className="bg-gray-50 rounded-lg p-8 shadow">

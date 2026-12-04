@@ -32,6 +32,37 @@ interface StudyItem {
   year?: number | null;
 }
 
+interface FundingHierarchyResponse {
+  success?: boolean;
+  error?: string;
+  mode?: string;
+  categoriesData?: FundingData[];
+  data?: FundingData[];
+  overallTotal?: number;
+  total?: number;
+  drilldownData?: FundingData[];
+  categoryTotal?: number;
+  categoryDisplay?: string | null;
+}
+
+interface FundingSourceStudiesResponse {
+  success?: boolean;
+  error?: string;
+  studies?: StudyItem[];
+  studyCount?: number;
+}
+
+interface CustomXAxisTickProps {
+  x?: number;
+  y?: number;
+  payload?: { value?: string | number };
+}
+
+interface CustomTooltipProps {
+  active?: boolean;
+  payload?: Array<{ payload: FundingData }>;
+}
+
 const formatStudyTitle = (title: string) => {
   if (!title) return 'Untitled Study';
 
@@ -81,10 +112,10 @@ export default function FundingSourceDrilldown() {
       const fallbackUrl = !selectedCategory ? buildApiUrl('/funding-hierarchy/') : null;
 
       let response = await fetch(primaryUrl);
-      let json: any = null;
+      let json: FundingHierarchyResponse | null = null;
 
       try {
-        json = await response.json();
+        json = await response.json() as FundingHierarchyResponse;
       } catch {
         json = null;
       }
@@ -92,7 +123,7 @@ export default function FundingSourceDrilldown() {
       if (!response.ok && (!json || json?.error) && fallbackUrl) {
         response = await fetch(fallbackUrl);
         try {
-          json = await response.json();
+          json = await response.json() as FundingHierarchyResponse;
         } catch {
           json = null;
         }
@@ -132,7 +163,7 @@ export default function FundingSourceDrilldown() {
     try {
       const url = buildApiUrl(`/funding-source-studies/?source=${encodeURIComponent(sourceName)}&limit=200`);
       const response = await fetch(url);
-      const json = await response.json();
+      const json = await response.json() as FundingSourceStudiesResponse;
 
       if (!response.ok || !json?.success) {
         setSourceStudies([]);
@@ -181,7 +212,7 @@ export default function FundingSourceDrilldown() {
     return value.length > 18 ? `${value.slice(0, 18)}…` : value;
   };
 
-  const CustomXAxisTick = ({ x, y, payload }: any) => {
+  const CustomXAxisTick = ({ x = 0, y = 0, payload }: CustomXAxisTickProps) => {
     const fullLabel = String(payload?.value ?? '');
     const shortLabel = formatAxisLabel(fullLabel);
 
@@ -206,7 +237,7 @@ export default function FundingSourceDrilldown() {
     );
   };
 
-  const CustomTooltip = ({ active, payload }: any) => {
+  const CustomTooltip = ({ active, payload }: CustomTooltipProps) => {
     if (active && payload && payload[0]) {
       const payloadData = payload[0].payload;
       const total = selectedCategory ? categoryTotal : totalStudies;
@@ -449,7 +480,7 @@ export default function FundingSourceDrilldown() {
             <ul className="text-blue-800 text-sm space-y-1">
               <li>• Click on any pie slice or table row to drill down into that category</li>
               <li>• See the top 20 funding sources within each category</li>
-              <li>• Use the "Back to Categories" button to return to the overview</li>
+              <li>• Use the &quot;Back to Categories&quot; button to return to the overview</li>
               <li>• Switch between Pie and Bar chart views for different perspectives</li>
             </ul>
           </div>

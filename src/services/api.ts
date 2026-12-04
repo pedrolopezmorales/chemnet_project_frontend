@@ -55,12 +55,25 @@ export interface CompanySearchRequest {
   sep_country?: boolean;
 }
 
+export interface CompanyClassification {
+  category: string;
+  chemical_relationships: Array<{
+    relation_type: string;
+    label: string;
+    data_source: string;
+    company_id: string;
+    record_count: number;
+  }>;
+}
+
 export interface CompanySearchResponse {
   success: boolean;
   company?: string;
   iframe_url?: string;
   graph_html?: string | null;
   connections?: ConnectionsMap;
+  classification?: CompanyClassification;
+  relationship_key?: Array<{ relation_type: string; label: string; description: string }>;
   description?: {
     title: string;
     description: string;

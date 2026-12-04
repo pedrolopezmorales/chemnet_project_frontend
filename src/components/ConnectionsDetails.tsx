@@ -3,7 +3,7 @@ import { Network, Circle } from 'lucide-react';
 import { CATEGORY_COLORS, formatCategoryDisplayName } from '@/constants/categories';
 
 interface ConnectionsDetailsProps {
-  connections: Record<string, any>;
+  connections: Record<string, unknown>;
   title?: string;
 }
 
@@ -27,7 +27,6 @@ function renderCategoryText(text: string): React.ReactNode {
   }
 
   const prefix = match[1] || '';
-  const fullTag = match[2] || '';
   const category = match[3] || 'Unknown';
   const suffix = match[4] || '';
   const categoryDisplay = formatCategoryDisplayName(category);
@@ -48,14 +47,18 @@ const ConnectionsDetails: React.FC<ConnectionsDetailsProps> = ({ connections, ti
     return null;
   }
 
-  const renderConnectionValue = (key: string, value: any) => {
+  const renderConnectionValue = (key: string, value: unknown) => {
     // Handle special cases like in Django template
-    if (key === "Inchikey" || key === "Affiliation(s)" || typeof value === 'string') {
+    if (typeof value === 'string') {
       return (
         <li className="text-white-700">
-          {typeof value === 'string' ? renderCategoryText(value) : value}
+          {renderCategoryText(value)}
         </li>
       );
+    }
+
+    if (key === "Inchikey" || key === "Affiliation(s)") {
+      return <li className="text-white-700">{String(value ?? '')}</li>;
     }
     
     // Handle arrays
@@ -77,7 +80,7 @@ const ConnectionsDetails: React.FC<ConnectionsDetailsProps> = ({ connections, ti
     }
     
     // Handle objects
-    if (typeof value === 'object') {
+    if (typeof value === 'object' && value !== null) {
       return <li className="text-white-700">{JSON.stringify(value)}</li>;
     }
     
